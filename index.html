@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zonex_ Studio | Minecraft Build Market</title>
+    <style>
+        :root {
+            --bg-dark: #0b0c10;
+            --panel-bg: #1f2833;
+            --panel-light: #2c3540;
+            --accent-neon: #00ff66;
+            --text-main: #ffffff;
+            --text-muted: #c5a059;
+            --text-light: #a9b7c6;
+            --gold: #ffcc00;
+            --mono-red: #ff5050;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        nav {
+            background-color: rgba(11, 12, 16, 0.95);
+            border-bottom: 1px solid #1f2833;
+            padding: 15px 20px;
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--accent-neon);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-neon);
+        }
+
+        header {
+            text-align: center;
+            padding: 140px 20px 80px 20px;
+            background: radial-gradient(circle at top, #14281b 0%, var(--bg-dark) 80%);
+            border-bottom: 2px solid #19221b;
+            position: relative;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 300px; height: 2px;
+            background: var(--accent-neon);
+            box-shadow: 0 0 20px var(--accent-neon);
+        }
+
+        .avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 28px;
+            border: 3px solid var(--accent-neon);
+            box-shadow: 0 0 30px rgba(0, 255, 102, 0.25);
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin: 25px 0 5px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #fff, #a3ffa3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tagline {
+            color: var(--accent-neon);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .card {
+            background-color: var(--panel-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #2e3c4f;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-neon);
+            box-shadow: 0 15px 35px rgba(0, 255, 102, 0.15);
+        }
+
+        .card-cover {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+        }
+
+        .cover-1 { background: linear-gradient(135deg, #1f4037 0%, #99f2c8 100%); }
+        .cover-2 { background: linear-gradient(135deg, #f12711 0%, #f5af19 100%); }
+        .cover-3 { background: linear-gradient(135deg, #8a2387 0%, #e94057 100%, #f27121 100%); }
+
+        .card-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card h3 {
+            margin: 0 0 12px 0;
+            font-size: 1.6rem;
+            color: #fff;
+        }
+
+        .card p {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 0 0 25px 0;
+        }
+
+        .price-tag {
+            font-size: 1.9rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 25px;
+            border-left: 4px solid var(--accent-neon);
+            padding-left: 10px;
+        }
+
+        .order-btn {
+            width: 100%;
+            background: transparent;
+            border: 2px solid var(--accent-neon);
+            color: var(--accent-neon);
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+
+        .order-btn:hover {
+            background: var(--accent-neon);
+            color: #000;
+            box-shadow: 0 0 20px var(--accent-neon);
+        }
+
+        .info-section {
+            background-color: var(--panel-bg);
+            border-radius: 24px;
+            padding: 40px;
+            margin-top: 80px;
+            border: 1px solid #2e3c4f;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .info-box {
+            background-color: var(--panel-light);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .info-box h4 {
+            margin: 0 0 10px 0;
+            color: var(--accent-neon);
+            font-size: 1.2rem;
+        }
+
+        .info-box p {
+            margin: 0;
+            font-size: 1.1rem;
+            word-break: break-all;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(5, 7, 10, 0.85);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background-color: var(--panel-bg);
+            padding: 40px;
+            border-radius: 24px;
+            width: 95%;
+            max-width: 480px;
+            border: 2px solid var(--accent-neon);
+            position: relative;
+            box-shadow: 0 0 40px rgba(0, 255, 102, 0.2);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px; right: 25px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .form-group {
+            margin-top: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            box-sizing: border-box;
+            background-color: var(--bg-dark);
+            border: 1px solid #2e3746;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--accent-neon);
+            color: #000;
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 25px;
+            text-transform: uppercase;
+        }
+
+        .mono-btn {
+            display: none;
+            width: 100%;
+            background: #222;
+            color: #fff;
+            border: 2px solid #ff5050;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 20px;
+            text-transform: uppercase;
+            text-align: center;
+            text-decoration: none;
+            box-sizing: border-box;
+            box-shadow: 0 0 15px rgba(255, 80, 80, 0.3);
+        }
+        .mono-btn:hover {
+            background: #ff5050;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-logo">Zonex_ Studio</div>
+        <div class="nav-links">
+            <a href="#services">Услуги</a>
+            <a href="#contacts">Контакты</a>
+        </div>
+    </nav>
+
+    <header>
+        <img src="avatar.jpg" alt="Zonex_ Логотип" class="avatar">
+        <h1>Zonex_ Studio</h1>
+        <div class="tagline">Minecraft Build Market</div>
+    </header>
+
+    <div class="container">
+        
+        <div id="services" class="section-title">Наши Услуги и Тарифы</div>
+        
+        <div class="grid">
+            <div class="card">
+                <div class="card-cover cover-1">🔨</div>
+                <div class="card-content">
+                    <h3>Маленькие проекты</h3>
+                    <p>Уютные стартовые дома, секретные базы для выживания, компактные спавны, проработка небольших арен или локаций.</p>
+                    <div class="price-tag">100 - 500 грн</div>
+                    <button class="order-btn" onclick="openModal('Маленький проект (100-500 грн)', 'https://send.monobank.ua/jar/7y5BvEdYcx')">Заказать постройку</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-cover cover-2">🏙️</div>
+                <div class="card-content">
+                    <h3>Средние проекты</h3>
+                    <p>Проработанные современные города, тематические парки, кастомные карты и функциональные лобби для серверов.</p>
+                    <div class="price-tag">500 - 2000 грн</div>
+                    <button class="order-btn" onclick="openModal('Средний проект (500-2000 грн)', 'https://send.monobank.ua/jar/7ui7LFndZ4')">Заказать постройку</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-cover cover-3">🌍</div>
+                <div class="card-content">
+                    <h3>Сложные проекты</h3>
+                    <p>Масштабные детализированные миры, огромные готовые игровые сервера «под ключ» и RPG карты высокой сложности.</p>
+                    <div class="price-tag">2000 - 7000 грн</div>
+                    <button class="order-btn" onclick="openModal('Сложный проект (2000-7000 грн)', 'https://send.monobank.ua/jar/4kShfhD6ts')">Заказать постройку</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="contacts" class="info-section">
+            <h3 style="margin-top: 0; text-align: center; color: #fff; text-transform: uppercase;">Официальные контакты</h3>
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>📞 Телефон</h4>
+                    <p>0954706712</p>
+                </div>
+                <div class="info-box">
+                    <h4>✉️ Эл. почта</h4>
+                    <p>maksmaynkraht@gmail.com</p>
+                </div>
+                <div class="info-box">
+                    <h4>🤖 Мой Бот</h4>
+                    <p>@zonex_build_bot</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle" style="margin: 0 0 5px 0; font-size: 1.8rem;">Оформление заявки</h2>
+            <p id="selectedItem" style="color: var(--accent-neon); margin: 5px 0 0 0; font-weight: bold;"></p>
+            
+            <form id="tgForm">
+                <input type="hidden" id="buildType">
+
+                <div class="form-group">
+                    <label for="username">Ваше имя или никнейм:</label>
+                    <input type="text" id="username" required placeholder="Например, Александр">
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact">Ваш Telegram или телефон для связи:</label>
+                    <input type="text" id="contact" required placeholder="@username или номер">
+                </div>
+                
+                <div class="form-group">
+                    <label for="details">Что именно построить? (стиль, размеры):</label>
+                    <textarea id="details" rows="4" required placeholder="Опишите ваши пожелания к проекту..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Подтвердить ТЗ и перейти к оплате</button>
+            </form>
+
+            <a href="#" target="_blank" class="mono-btn" id="monoPayBtn">💳 Перейти к оплате в Monobank</a>
+        </div>
+    </div>
+
+    <script>
+        const token = "8852604507:AAFxA7JhPJpy3jDT-oRUszKHzrbb_tu6gt8";
+        const chatId = "2034478903"; // Твой проверенный ID
+
+        let currentBankUrl = ""; 
+
+        function openModal(itemName, bankUrl) {
+            document.getElementById('orderModal').style.display = 'flex';
+            document.getElementById('selectedItem').innerText = 'Тариф: ' + itemName;
+            document.getElementById('buildType').value = itemName;
+            currentBankUrl = bankUrl; 
+            
+            document.getElementById('tgForm').style.display = 'block';
+            document.getElementById('monoPayBtn').style.display = 'none';
+            document.getElementById('modalTitle').innerText = 'Оформление заявки';
+        }
+
+        function closeModal() {
+            document.getElementById('orderModal').style.display = 'none';
+        }
+
+        document.getElementById('tgForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('username').value;
+            const contact = document.getElementById('contact').value;
+            const type = document.getElementById('buildType').value;
+            const text = document.getElementById('details').value;
+
+            const message = `🔥 **НОВЫЙ ЗАКАЗ В BUILD MARKET!**\n\n👤 **Заказчик:** ${name}\n📱 **Контакты:** ${contact}\n🏗️ **Тариф:** ${type}\n📝 **Что строить:** ${text}\n\n⏳ *Пользователь перенаправлен на оплату банки.*`;
+
+            const url = `https://api.telegram.org/bot${token}/sendMessage`;
+
+            fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: chatId,
+                    text: message,
+                    parse_mode: 'Markdown'
+                })
+            })
+            .then(response => {
+                if(response.ok) {
+                    const payBtn = document.getElementById('monoPayBtn');
+                    payBtn.href = currentBankUrl;
+
+                    document.getElementById('tgForm').style.display = 'none';
+                    document.getElementById('modalTitle').innerText = 'Заявка зарегистрирована!';
+                    payBtn.style.display = 'block';
+                    
+                    alert('Техническое задание успешно отправлено в твой Telegram! Теперь нажимай на кнопку Monobank для оплаты.');
+                } else {
+                    alert('Ошибка отправки сообщения. Проверь, запущен ли бот.');
+                }
+            })
+            .catch(err => {
+                alert('Ошибка сети: ' + err.message);
+            });
+        });
+    </script>
+</body>
+</html>
